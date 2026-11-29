@@ -13,5 +13,18 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Asustor NAS integration, created from the Gladys JavaScript template.
+- Local monitoring of an Asustor NAS over SNMP v2c (net-snmp agent of ADM), with a built-in SNMP client and no new dependency.
+- NAS device: CPU usage, memory usage, load average, uptime, LM-SENSORS temperatures and fans, used and free space of each data volume. The NAS is identified by its MAC address.
+- Configuration (address, port, community, refresh interval) and a "Test the connection" action.
+- Documentation in English, French, German and Spanish, and a cover image.
+
+### Changed
+
+- `@gladysassistant/integration-sdk` checked at its latest version (0.16.1).
+- Catalog descriptions written in English, French, German and Spanish.
+
+### Removed
+
+- The template examples: demo devices, Open-Meteo weather station, scene trigger and action, dashboard widget.
 
 [Unreleased]: https://github.com/prohand/gladys-asustor-nas/commits/main
