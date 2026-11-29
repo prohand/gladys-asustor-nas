@@ -10,6 +10,10 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-11-29
+
+- Maintenance release, no functional change.
+
 ## [1.1.0] - 2026-11-29
 
 ### Added
@@ -29,5 +33,6 @@ the notes of the version's GitHub Release.
 
 - The template examples: demo devices, Open-Meteo weather station, scene trigger and action, dashboard widget.
 
-[Unreleased]: https://github.com/prohand/gladys-asustor-nas/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/prohand/gladys-asustor-nas/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/prohand/gladys-asustor-nas/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/prohand/gladys-asustor-nas/releases/tag/v1.1.0
