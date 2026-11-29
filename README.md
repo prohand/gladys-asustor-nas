@@ -1,8 +1,8 @@
 # Asustor NAS
 
-NAS Asustor
+Monitor an Asustor NAS from Gladys, locally over SNMP v2c: CPU, memory, load, uptime, temperatures, fans and data volumes.
 
-_Intégration Asustor NAS pour Gladys Assistant._
+_Surveillez votre NAS Asustor depuis Gladys, en local via SNMP._
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
