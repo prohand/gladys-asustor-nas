@@ -2,7 +2,7 @@
   "name": "gladys-asustor-nas",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Gladys Assistant integration for Asustor NAS: local monitoring over SNMP.",
   "type": "module",
   "main": "index.js",
   "scripts": {
