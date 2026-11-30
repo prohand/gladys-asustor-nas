@@ -10,6 +10,18 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Added
+
+- Scene triggers: NAS offline, NAS back online, NAS restarted, volume almost full, high temperature and fan stopped, with a NAS filter and scene variables.
+- Scene actions: "Refresh the NAS" (reads the NAS now and returns its main figures) and "Read a volume" (usage, free and total space of one volume).
+- "NAS status" dashboard widget: CPU and memory gauges, hottest temperature, fullest volumes, state, uptime, free space and a refresh button.
+- Alert thresholds of the volume and temperature triggers in the configuration (90 % and 70 °C by default).
+- German and Spanish texts everywhere in the manifest, the connection messages, the action messages and the widget.
+
+### Changed
+
+- `SECURITY.md` names the integration and links to the Security tab of the repository.
+
 ## [1.2.0] - 2026-11-29
 
 - Maintenance release, no functional change.

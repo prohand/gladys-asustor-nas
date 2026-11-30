@@ -7,7 +7,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { DEFAULT_CONFIG } from '../src/config.js';
+import { createFakeGladys } from '@gladysassistant/integration-sdk/testing';
+import { DEFAULT_CONFIG, normalizeConfig } from '../src/config.js';
+import {
+  SCENE_ACTIONS,
+  SCENE_TRIGGERS,
+  createMonitor,
+  registerSceneActions,
+} from '../src/scenes.js';
+import { WIDGET_KEY, registerWidgets } from '../src/widgets.js';
 
 const manifest = JSON.parse(
   await readFile(new URL('../gladys-assistant-integration.json', import.meta.url), 'utf8'),
@@ -73,6 +81,68 @@ test('declaring scene triggers, scene actions or widgets requires Gladys >= 5.1.
 
 test('the integration reads the NAS locally only', () => {
   assert.deepEqual(manifest.transports, ['local']);
+});
+
+test('the integration works in every country', () => {
+  // An Asustor NAS on the home network depends on no national service.
+  assert.equal(manifest.countries, undefined);
+});
+
+test('the manifest scene triggers are the ones the code fires', () => {
+  assert.deepEqual(keysOf(manifest.scene_triggers).sort(), Object.values(SCENE_TRIGGERS).sort());
+  for (const trigger of manifest.scene_triggers) {
+    assert.ok(trigger.fields?.length > 0, `trigger "${trigger.key}" has filter fields`);
+    assert.ok(trigger.variables?.length > 0, `trigger "${trigger.key}" exposes variables`);
+  }
+});
+
+test('every manifest scene action and widget has a registered handler', async () => {
+  assert.deepEqual(keysOf(manifest.scene_actions).sort(), Object.values(SCENE_ACTIONS).sort());
+  assert.deepEqual(keysOf(manifest.widgets), [WIDGET_KEY]);
+
+  const gladys = createFakeGladys();
+  const context = {
+    getConfig: () => normalizeConfig({ host: '192.0.2.1' }),
+    monitor: createMonitor(gladys),
+    send: () => Promise.reject(new Error('timeout')),
+  };
+  registerSceneActions(gladys, context);
+  registerWidgets(gladys, context);
+  for (const action of manifest.scene_actions) {
+    const ack = await gladys.fake.sceneAction(action.key, { volume: 'volume1' });
+    assert.equal(ack.success, true, `scene action "${action.key}"`);
+    const declared = keysOf(action.outputs);
+    for (const key of Object.keys(ack.data.outputs)) {
+      assert.ok(declared.includes(key), `scene action "${action.key}": output "${key}" declared`);
+    }
+  }
+  for (const widget of manifest.widgets) {
+    const ack = await gladys.fake.widgetGet(widget.key, { settings: {}, language: 'en' });
+    assert.equal(ack.success, true, `widget "${widget.key}"`);
+  }
+});
+
+test('every manifest text exists in English, French, German and Spanish', () => {
+  const missing = [];
+  const walk = (value, path) => {
+    if (Array.isArray(value)) {
+      value.forEach((item, index) => walk(item, `${path}.${index}`));
+    } else if (value && typeof value === 'object') {
+      if (typeof value.en === 'string') {
+        for (const language of ['en', 'fr', 'de', 'es']) {
+          if (!value[language]) {
+            missing.push(`${path}.${language}`);
+          }
+        }
+      } else {
+        for (const [key, item] of Object.entries(value)) {
+          walk(item, `${path}.${key}`);
+        }
+      }
+    }
+  };
+  walk(manifest, 'manifest');
+  assert.deepEqual(missing, []);
 });
 
 test('declaring catalog categories requires Gladys >= 4.86.0', () => {

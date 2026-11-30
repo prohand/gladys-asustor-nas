@@ -20,18 +20,24 @@
       "type": "section",
       "label": {
         "en": "Getting started",
-        "fr": "Pour commencer"
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
       "description": {
         "en": "In ADM, open Services → SNMP, enable SNMP v1/v2 and note the community. Gladys then reads the NAS on your local network.",
-        "fr": "Dans ADM, ouvrez Services → SNMP, activez SNMP v1/v2 et notez la communauté. Gladys lit ensuite le NAS sur votre réseau local."
+        "fr": "Dans ADM, ouvrez Services → SNMP, activez SNMP v1/v2 et notez la communauté. Gladys lit ensuite le NAS sur votre réseau local.",
+        "de": "Öffnen Sie in ADM Dienste → SNMP, aktivieren Sie SNMP v1/v2 und notieren Sie die Community. Gladys liest das NAS dann in Ihrem lokalen Netzwerk.",
+        "es": "En ADM, abra Servicios → SNMP, active SNMP v1/v2 y anote la comunidad. Gladys lee entonces el NAS en su red local."
       },
       "links": [
         {
           "url": "https://www.asustor.com/en/online/College_topic?topic=271",
           "label": {
             "en": "ASUSTOR College: SNMP",
-            "fr": "ASUSTOR College : SNMP"
+            "fr": "ASUSTOR College : SNMP",
+            "de": "ASUSTOR College: SNMP",
+            "es": "ASUSTOR College: SNMP"
           }
         }
       ]
@@ -41,15 +47,21 @@
       "type": "string",
       "label": {
         "en": "NAS address",
-        "fr": "Adresse du NAS"
+        "fr": "Adresse du NAS",
+        "de": "NAS-Adresse",
+        "es": "Dirección del NAS"
       },
       "description": {
         "en": "IP address or host name of the NAS on the local network.",
-        "fr": "Adresse IP ou nom d'hôte du NAS sur le réseau local."
+        "fr": "Adresse IP ou nom d'hôte du NAS sur le réseau local.",
+        "de": "IP-Adresse oder Hostname des NAS im lokalen Netzwerk.",
+        "es": "Dirección IP o nombre de host del NAS en la red local."
       },
       "placeholder": {
         "en": "e.g. 192.168.1.20",
-        "fr": "ex. 192.168.1.20"
+        "fr": "ex. 192.168.1.20",
+        "de": "z. B. 192.168.1.20",
+        "es": "p. ej. 192.168.1.20"
       },
       "required": true
     },
@@ -58,7 +70,9 @@
       "type": "number",
       "label": {
         "en": "SNMP port",
-        "fr": "Port SNMP"
+        "fr": "Port SNMP",
+        "de": "SNMP-Port",
+        "es": "Puerto SNMP"
       },
       "required": false,
       "default": 161,
@@ -70,11 +84,15 @@
       "type": "secret",
       "label": {
         "en": "SNMP community",
-        "fr": "Communauté SNMP"
+        "fr": "Communauté SNMP",
+        "de": "SNMP-Community",
+        "es": "Comunidad SNMP"
       },
       "description": {
         "en": "The SNMP v2c community set in ADM (\"public\" by default).",
-        "fr": "La communauté SNMP v2c définie dans ADM (« public » par défaut)."
+        "fr": "La communauté SNMP v2c définie dans ADM (« public » par défaut).",
+        "de": "Die in ADM festgelegte SNMP-v2c-Community (standardmäßig „public“).",
+        "es": "La comunidad SNMP v2c definida en ADM («public» por defecto)."
       },
       "required": false
     },
@@ -83,16 +101,76 @@
       "type": "number",
       "label": {
         "en": "Refresh interval (s)",
-        "fr": "Intervalle de rafraîchissement (s)"
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
       },
       "description": {
         "en": "How often the NAS is read, in seconds (one minute minimum).",
-        "fr": "Fréquence de lecture du NAS, en secondes (une minute minimum)."
+        "fr": "Fréquence de lecture du NAS, en secondes (une minute minimum).",
+        "de": "Wie oft das NAS gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura del NAS, en segundos (un minuto como mínimo)."
       },
       "required": false,
       "default": 60,
       "min": 60,
       "max": 3600
+    },
+    {
+      "key": "alerts",
+      "type": "section",
+      "label": {
+        "en": "Scene alerts",
+        "fr": "Alertes des scènes",
+        "de": "Szenen-Warnungen",
+        "es": "Alertas de escenas"
+      },
+      "description": {
+        "en": "Thresholds of the \"Volume almost full\" and \"High temperature\" scene triggers.",
+        "fr": "Seuils des déclencheurs de scène « Volume presque plein » et « Température élevée ».",
+        "de": "Schwellenwerte der Szenen-Auslöser „Volume fast voll“ und „Hohe Temperatur“.",
+        "es": "Umbrales de los disparadores de escena «Volumen casi lleno» y «Temperatura alta»."
+      }
+    },
+    {
+      "key": "volume_alert_threshold",
+      "type": "number",
+      "label": {
+        "en": "Volume alert threshold (%)",
+        "fr": "Seuil d'alerte des volumes (%)",
+        "de": "Volume-Warnschwelle (%)",
+        "es": "Umbral de alerta de volumen (%)"
+      },
+      "description": {
+        "en": "A volume fires \"Volume almost full\" when its usage reaches this value.",
+        "fr": "Un volume déclenche « Volume presque plein » quand son remplissage atteint cette valeur.",
+        "de": "Ein Volume löst „Volume fast voll“ aus, wenn seine Belegung diesen Wert erreicht.",
+        "es": "Un volumen dispara «Volumen casi lleno» cuando su ocupación alcanza este valor."
+      },
+      "required": false,
+      "default": 90,
+      "min": 50,
+      "max": 99
+    },
+    {
+      "key": "temperature_alert_threshold",
+      "type": "number",
+      "label": {
+        "en": "Temperature alert threshold (°C)",
+        "fr": "Seuil d'alerte de température (°C)",
+        "de": "Temperatur-Warnschwelle (°C)",
+        "es": "Umbral de alerta de temperatura (°C)"
+      },
+      "description": {
+        "en": "A sensor fires \"High temperature\" when it reaches this value.",
+        "fr": "Un capteur déclenche « Température élevée » quand il atteint cette valeur.",
+        "de": "Ein Sensor löst „Hohe Temperatur“ aus, wenn er diesen Wert erreicht.",
+        "es": "Un sensor dispara «Temperatura alta» cuando alcanza este valor."
+      },
+      "required": false,
+      "default": 70,
+      "min": 40,
+      "max": 100
     }
   ],
   "actions": [
@@ -100,9 +178,763 @@
       "key": "test_connection",
       "label": {
         "en": "Test the connection",
-        "fr": "Tester la connexion"
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
       },
       "timeout_seconds": 30
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "nas_offline",
+      "label": {
+        "en": "NAS offline",
+        "fr": "NAS hors ligne",
+        "de": "NAS offline",
+        "es": "NAS sin conexión"
+      },
+      "description": {
+        "en": "The NAS stopped answering over SNMP.",
+        "fr": "Le NAS ne répond plus en SNMP.",
+        "de": "Das NAS antwortet nicht mehr per SNMP.",
+        "es": "El NAS ya no responde por SNMP."
+      },
+      "fields": [
+        {
+          "key": "nas",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "NAS",
+            "fr": "NAS",
+            "de": "NAS",
+            "es": "NAS"
+          },
+          "description": {
+            "en": "Leave empty for any NAS.",
+            "fr": "Laisser vide pour n'importe quel NAS.",
+            "de": "Leer lassen für jedes NAS.",
+            "es": "Dejar vacío para cualquier NAS."
+          },
+          "required": false
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "NAS name",
+            "fr": "Nom du NAS",
+            "de": "NAS-Name",
+            "es": "Nombre del NAS"
+          }
+        },
+        {
+          "key": "error",
+          "type": "string",
+          "label": {
+            "en": "Error",
+            "fr": "Erreur",
+            "de": "Fehler",
+            "es": "Error"
+          }
+        }
+      ]
+    },
+    {
+      "key": "nas_back_online",
+      "label": {
+        "en": "NAS back online",
+        "fr": "NAS de nouveau en ligne",
+        "de": "NAS wieder online",
+        "es": "NAS de nuevo en línea"
+      },
+      "description": {
+        "en": "The NAS answers again after being offline.",
+        "fr": "Le NAS répond de nouveau après une coupure.",
+        "de": "Das NAS antwortet nach einem Ausfall wieder.",
+        "es": "El NAS vuelve a responder tras un corte."
+      },
+      "fields": [
+        {
+          "key": "nas",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "NAS",
+            "fr": "NAS",
+            "de": "NAS",
+            "es": "NAS"
+          },
+          "description": {
+            "en": "Leave empty for any NAS.",
+            "fr": "Laisser vide pour n'importe quel NAS.",
+            "de": "Leer lassen für jedes NAS.",
+            "es": "Dejar vacío para cualquier NAS."
+          },
+          "required": false
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "NAS name",
+            "fr": "Nom du NAS",
+            "de": "NAS-Name",
+            "es": "Nombre del NAS"
+          }
+        },
+        {
+          "key": "offline_minutes",
+          "type": "number",
+          "label": {
+            "en": "Offline duration (min)",
+            "fr": "Durée hors ligne (min)",
+            "de": "Offline-Dauer (Min.)",
+            "es": "Tiempo sin conexión (min)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "nas_rebooted",
+      "label": {
+        "en": "NAS restarted",
+        "fr": "NAS redémarré",
+        "de": "NAS neu gestartet",
+        "es": "NAS reiniciado"
+      },
+      "description": {
+        "en": "The uptime of the NAS went back to zero.",
+        "fr": "La durée de fonctionnement du NAS est repartie de zéro.",
+        "de": "Die Laufzeit des NAS hat wieder bei null begonnen.",
+        "es": "El tiempo activo del NAS ha vuelto a cero."
+      },
+      "fields": [
+        {
+          "key": "nas",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "NAS",
+            "fr": "NAS",
+            "de": "NAS",
+            "es": "NAS"
+          },
+          "description": {
+            "en": "Leave empty for any NAS.",
+            "fr": "Laisser vide pour n'importe quel NAS.",
+            "de": "Leer lassen für jedes NAS.",
+            "es": "Dejar vacío para cualquier NAS."
+          },
+          "required": false
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "NAS name",
+            "fr": "Nom du NAS",
+            "de": "NAS-Name",
+            "es": "Nombre del NAS"
+          }
+        },
+        {
+          "key": "uptime_minutes",
+          "type": "number",
+          "label": {
+            "en": "Uptime (min)",
+            "fr": "Durée de fonctionnement (min)",
+            "de": "Laufzeit (Min.)",
+            "es": "Tiempo activo (min)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "volume_usage_high",
+      "label": {
+        "en": "Volume almost full",
+        "fr": "Volume presque plein",
+        "de": "Volume fast voll",
+        "es": "Volumen casi lleno"
+      },
+      "description": {
+        "en": "A volume reached the alert threshold of the configuration.",
+        "fr": "Un volume a atteint le seuil d'alerte de la configuration.",
+        "de": "Ein Volume hat die Warnschwelle der Konfiguration erreicht.",
+        "es": "Un volumen ha alcanzado el umbral de alerta de la configuración."
+      },
+      "fields": [
+        {
+          "key": "nas",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "NAS",
+            "fr": "NAS",
+            "de": "NAS",
+            "es": "NAS"
+          },
+          "description": {
+            "en": "Leave empty for any NAS.",
+            "fr": "Laisser vide pour n'importe quel NAS.",
+            "de": "Leer lassen für jedes NAS.",
+            "es": "Dejar vacío para cualquier NAS."
+          },
+          "required": false
+        },
+        {
+          "key": "volume",
+          "type": "multi_select",
+          "label": {
+            "en": "Volumes",
+            "fr": "Volumes",
+            "de": "Volumes",
+            "es": "Volúmenes"
+          },
+          "description": {
+            "en": "Leave empty for every volume.",
+            "fr": "Laisser vide pour tous les volumes.",
+            "de": "Leer lassen für alle Volumes.",
+            "es": "Dejar vacío para todos los volúmenes."
+          },
+          "required": false,
+          "options": [
+            {
+              "value": "volume1",
+              "label": {
+                "en": "Volume 1",
+                "fr": "Volume 1",
+                "de": "Volume 1",
+                "es": "Volumen 1"
+              }
+            },
+            {
+              "value": "volume2",
+              "label": {
+                "en": "Volume 2",
+                "fr": "Volume 2",
+                "de": "Volume 2",
+                "es": "Volumen 2"
+              }
+            },
+            {
+              "value": "volume3",
+              "label": {
+                "en": "Volume 3",
+                "fr": "Volume 3",
+                "de": "Volume 3",
+                "es": "Volumen 3"
+              }
+            },
+            {
+              "value": "volume4",
+              "label": {
+                "en": "Volume 4",
+                "fr": "Volume 4",
+                "de": "Volume 4",
+                "es": "Volumen 4"
+              }
+            },
+            {
+              "value": "volume5",
+              "label": {
+                "en": "Volume 5",
+                "fr": "Volume 5",
+                "de": "Volume 5",
+                "es": "Volumen 5"
+              }
+            },
+            {
+              "value": "volume6",
+              "label": {
+                "en": "Volume 6",
+                "fr": "Volume 6",
+                "de": "Volume 6",
+                "es": "Volumen 6"
+              }
+            },
+            {
+              "value": "volume7",
+              "label": {
+                "en": "Volume 7",
+                "fr": "Volume 7",
+                "de": "Volume 7",
+                "es": "Volumen 7"
+              }
+            },
+            {
+              "value": "volume8",
+              "label": {
+                "en": "Volume 8",
+                "fr": "Volume 8",
+                "de": "Volume 8",
+                "es": "Volumen 8"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "NAS name",
+            "fr": "Nom du NAS",
+            "de": "NAS-Name",
+            "es": "Nombre del NAS"
+          }
+        },
+        {
+          "key": "volume_name",
+          "type": "string",
+          "label": {
+            "en": "Volume",
+            "fr": "Volume",
+            "de": "Volume",
+            "es": "Volumen"
+          }
+        },
+        {
+          "key": "usage",
+          "type": "number",
+          "label": {
+            "en": "Usage (%)",
+            "fr": "Remplissage (%)",
+            "de": "Belegung (%)",
+            "es": "Ocupación (%)"
+          }
+        },
+        {
+          "key": "free_gb",
+          "type": "number",
+          "label": {
+            "en": "Free space (GB)",
+            "fr": "Espace libre (Go)",
+            "de": "Freier Speicher (GB)",
+            "es": "Espacio libre (GB)"
+          }
+        },
+        {
+          "key": "threshold",
+          "type": "number",
+          "label": {
+            "en": "Threshold (%)",
+            "fr": "Seuil (%)",
+            "de": "Schwelle (%)",
+            "es": "Umbral (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "temperature_high",
+      "label": {
+        "en": "High temperature",
+        "fr": "Température élevée",
+        "de": "Hohe Temperatur",
+        "es": "Temperatura alta"
+      },
+      "description": {
+        "en": "A temperature sensor of the NAS reached the alert threshold.",
+        "fr": "Un capteur de température du NAS a atteint le seuil d'alerte.",
+        "de": "Ein Temperatursensor des NAS hat die Warnschwelle erreicht.",
+        "es": "Un sensor de temperatura del NAS ha alcanzado el umbral de alerta."
+      },
+      "fields": [
+        {
+          "key": "nas",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "NAS",
+            "fr": "NAS",
+            "de": "NAS",
+            "es": "NAS"
+          },
+          "description": {
+            "en": "Leave empty for any NAS.",
+            "fr": "Laisser vide pour n'importe quel NAS.",
+            "de": "Leer lassen für jedes NAS.",
+            "es": "Dejar vacío para cualquier NAS."
+          },
+          "required": false
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "NAS name",
+            "fr": "Nom du NAS",
+            "de": "NAS-Name",
+            "es": "Nombre del NAS"
+          }
+        },
+        {
+          "key": "sensor",
+          "type": "string",
+          "label": {
+            "en": "Sensor",
+            "fr": "Capteur",
+            "de": "Sensor",
+            "es": "Sensor"
+          }
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature (°C)",
+            "fr": "Température (°C)",
+            "de": "Temperatur (°C)",
+            "es": "Temperatura (°C)"
+          }
+        },
+        {
+          "key": "threshold",
+          "type": "number",
+          "label": {
+            "en": "Threshold (°C)",
+            "fr": "Seuil (°C)",
+            "de": "Schwelle (°C)",
+            "es": "Umbral (°C)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "fan_stopped",
+      "label": {
+        "en": "Fan stopped",
+        "fr": "Ventilateur arrêté",
+        "de": "Lüfter gestoppt",
+        "es": "Ventilador parado"
+      },
+      "description": {
+        "en": "A fan of the NAS dropped to 0 RPM.",
+        "fr": "Un ventilateur du NAS est tombé à 0 tr/min.",
+        "de": "Ein Lüfter des NAS ist auf 0 U/min gefallen.",
+        "es": "Un ventilador del NAS ha bajado a 0 rpm."
+      },
+      "fields": [
+        {
+          "key": "nas",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "NAS",
+            "fr": "NAS",
+            "de": "NAS",
+            "es": "NAS"
+          },
+          "description": {
+            "en": "Leave empty for any NAS.",
+            "fr": "Laisser vide pour n'importe quel NAS.",
+            "de": "Leer lassen für jedes NAS.",
+            "es": "Dejar vacío para cualquier NAS."
+          },
+          "required": false
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "NAS name",
+            "fr": "Nom du NAS",
+            "de": "NAS-Name",
+            "es": "Nombre del NAS"
+          }
+        },
+        {
+          "key": "fan",
+          "type": "string",
+          "label": {
+            "en": "Fan",
+            "fr": "Ventilateur",
+            "de": "Lüfter",
+            "es": "Ventilador"
+          }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "refresh_nas",
+      "label": {
+        "en": "Refresh the NAS",
+        "fr": "Rafraîchir le NAS",
+        "de": "NAS aktualisieren",
+        "es": "Actualizar el NAS"
+      },
+      "description": {
+        "en": "Read the NAS now and give its main figures to the scene.",
+        "fr": "Lit le NAS maintenant et transmet ses principaux chiffres à la scène.",
+        "de": "Liest das NAS sofort und gibt seine wichtigsten Werte an die Szene weiter.",
+        "es": "Lee el NAS ahora y pasa sus principales cifras a la escena."
+      },
+      "timeout_seconds": 30,
+      "fields": [],
+      "outputs": [
+        {
+          "key": "online",
+          "type": "boolean",
+          "label": {
+            "en": "Online",
+            "fr": "En ligne",
+            "de": "Online",
+            "es": "En línea"
+          }
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "NAS name",
+            "fr": "Nom du NAS",
+            "de": "NAS-Name",
+            "es": "Nombre del NAS"
+          }
+        },
+        {
+          "key": "cpu_usage",
+          "type": "number",
+          "label": {
+            "en": "CPU usage (%)",
+            "fr": "Utilisation CPU (%)",
+            "de": "CPU-Auslastung (%)",
+            "es": "Uso de CPU (%)"
+          }
+        },
+        {
+          "key": "memory_usage",
+          "type": "number",
+          "label": {
+            "en": "Memory usage (%)",
+            "fr": "Utilisation mémoire (%)",
+            "de": "Speicherauslastung (%)",
+            "es": "Uso de memoria (%)"
+          }
+        },
+        {
+          "key": "uptime_days",
+          "type": "number",
+          "label": {
+            "en": "Uptime (days)",
+            "fr": "Durée de fonctionnement (jours)",
+            "de": "Laufzeit (Tage)",
+            "es": "Tiempo activo (días)"
+          }
+        },
+        {
+          "key": "temperature_max",
+          "type": "number",
+          "label": {
+            "en": "Highest temperature (°C)",
+            "fr": "Température la plus haute (°C)",
+            "de": "Höchste Temperatur (°C)",
+            "es": "Temperatura más alta (°C)"
+          }
+        },
+        {
+          "key": "volume_usage_max",
+          "type": "number",
+          "label": {
+            "en": "Fullest volume (%)",
+            "fr": "Volume le plus rempli (%)",
+            "de": "Vollstes Volume (%)",
+            "es": "Volumen más lleno (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "get_volume",
+      "label": {
+        "en": "Read a volume",
+        "fr": "Lire un volume",
+        "de": "Volume lesen",
+        "es": "Leer un volumen"
+      },
+      "description": {
+        "en": "Read the usage and free space of one volume of the NAS.",
+        "fr": "Lit le remplissage et l'espace libre d'un volume du NAS.",
+        "de": "Liest die Belegung und den freien Speicher eines Volumes des NAS.",
+        "es": "Lee la ocupación y el espacio libre de un volumen del NAS."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "volume",
+          "type": "select",
+          "label": {
+            "en": "Volume",
+            "fr": "Volume",
+            "de": "Volume",
+            "es": "Volumen"
+          },
+          "required": true,
+          "default": "volume1",
+          "options": [
+            {
+              "value": "volume1",
+              "label": {
+                "en": "Volume 1",
+                "fr": "Volume 1",
+                "de": "Volume 1",
+                "es": "Volumen 1"
+              }
+            },
+            {
+              "value": "volume2",
+              "label": {
+                "en": "Volume 2",
+                "fr": "Volume 2",
+                "de": "Volume 2",
+                "es": "Volumen 2"
+              }
+            },
+            {
+              "value": "volume3",
+              "label": {
+                "en": "Volume 3",
+                "fr": "Volume 3",
+                "de": "Volume 3",
+                "es": "Volumen 3"
+              }
+            },
+            {
+              "value": "volume4",
+              "label": {
+                "en": "Volume 4",
+                "fr": "Volume 4",
+                "de": "Volume 4",
+                "es": "Volumen 4"
+              }
+            },
+            {
+              "value": "volume5",
+              "label": {
+                "en": "Volume 5",
+                "fr": "Volume 5",
+                "de": "Volume 5",
+                "es": "Volumen 5"
+              }
+            },
+            {
+              "value": "volume6",
+              "label": {
+                "en": "Volume 6",
+                "fr": "Volume 6",
+                "de": "Volume 6",
+                "es": "Volumen 6"
+              }
+            },
+            {
+              "value": "volume7",
+              "label": {
+                "en": "Volume 7",
+                "fr": "Volume 7",
+                "de": "Volume 7",
+                "es": "Volumen 7"
+              }
+            },
+            {
+              "value": "volume8",
+              "label": {
+                "en": "Volume 8",
+                "fr": "Volume 8",
+                "de": "Volume 8",
+                "es": "Volumen 8"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "online",
+          "type": "boolean",
+          "label": {
+            "en": "Online",
+            "fr": "En ligne",
+            "de": "Online",
+            "es": "En línea"
+          }
+        },
+        {
+          "key": "found",
+          "type": "boolean",
+          "label": {
+            "en": "Volume found",
+            "fr": "Volume trouvé",
+            "de": "Volume gefunden",
+            "es": "Volumen encontrado"
+          }
+        },
+        {
+          "key": "usage",
+          "type": "number",
+          "label": {
+            "en": "Usage (%)",
+            "fr": "Remplissage (%)",
+            "de": "Belegung (%)",
+            "es": "Ocupación (%)"
+          }
+        },
+        {
+          "key": "free_gb",
+          "type": "number",
+          "label": {
+            "en": "Free space (GB)",
+            "fr": "Espace libre (Go)",
+            "de": "Freier Speicher (GB)",
+            "es": "Espacio libre (GB)"
+          }
+        },
+        {
+          "key": "total_gb",
+          "type": "number",
+          "label": {
+            "en": "Total size (GB)",
+            "fr": "Taille totale (Go)",
+            "de": "Gesamtgröße (GB)",
+            "es": "Tamaño total (GB)"
+          }
+        }
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "key": "nas_status",
+      "label": {
+        "en": "NAS status",
+        "fr": "État du NAS",
+        "de": "NAS-Status",
+        "es": "Estado del NAS"
+      },
+      "description": {
+        "en": "CPU, memory, temperature and volumes of the NAS, with a refresh button.",
+        "fr": "CPU, mémoire, température et volumes du NAS, avec un bouton de rafraîchissement.",
+        "de": "CPU, Speicher, Temperatur und Volumes des NAS, mit einer Aktualisieren-Taste.",
+        "es": "CPU, memoria, temperatura y volúmenes del NAS, con un botón de actualización."
+      },
+      "icon": "hard-drive",
+      "settings": [],
+      "action_timeout_seconds": 30
     }
   ]
 }

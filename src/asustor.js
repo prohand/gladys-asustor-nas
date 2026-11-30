@@ -174,6 +174,8 @@ export async function readNas(client) {
     memory_usage: round(Math.min(100, Math.max(0, memoryUsage))),
     load_1: round(Number.parseFloat(text(scalars[OID.UCD_LOAD_1])), 2),
     uptime_days: Number.isFinite(ticks) ? round(ticks / 100 / 86400, 2) : undefined,
+    // Exact, for the restart detection of src/scenes.js.
+    uptime_seconds: Number.isFinite(ticks) ? Math.floor(ticks / 100) : undefined,
     // LM-SENSORS: thousandths of a degree Celsius; fans in RPM.
     temperatures: sensors(tempNames, tempValues, (value) => round(value / 1000)),
     fans: sensors(fanNames, fanValues, (value) => value),

@@ -22,6 +22,7 @@ Abra la pestaña **Configuración** de la integración:
 - **Puerto SNMP**: `161`, salvo que lo haya cambiado en ADM.
 - **Comunidad SNMP**: la comunidad definida en ADM.
 - **Intervalo de actualización**: frecuencia de lectura del NAS, un minuto como mínimo.
+- **Umbral de alerta de volumen** (90 % por defecto) y **Umbral de alerta de temperatura** (70 °C por defecto): los niveles de los disparadores de escena «Volumen casi lleno» y «Temperatura alta».
 
 Guarde y haga clic en **Probar la conexión**: el mensaje muestra el nombre del NAS, el uso de CPU y memoria y el número de volúmenes.
 
@@ -37,9 +38,37 @@ Abra la pestaña **Descubrimiento** y añada el NAS. Incluye estos sensores:
 
 Un volumen, sensor o ventilador añadido más tarde aparece tras un nuevo escaneo desde la pestaña **Descubrimiento**.
 
+## Escenas y paneles
+
+### Disparadores de escena
+
+En una escena, elija **Asustor NAS** como disparador y luego uno de estos eventos. Cada disparador puede limitarse a un NAS (campo **NAS**, vacío = cualquier NAS) y pasa a la escena el nombre del NAS (`name`) y las variables indicadas.
+
+| Disparador                | Cuándo                                                                                                   | Variables                                      |
+| ------------------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| **NAS sin conexión**      | El NAS deja de responder por SNMP (una vez, hasta que vuelva a responder).                               | `error`                                        |
+| **NAS de nuevo en línea** | El NAS vuelve a responder tras un corte.                                                                 | `offline_minutes`                              |
+| **NAS reiniciado**        | El tiempo activo del NAS ha vuelto a cero.                                                               | `uptime_minutes`                               |
+| **Volumen casi lleno**    | Un volumen alcanza el umbral de alerta de la configuración. Campo **Volúmenes**: solo algunos volúmenes. | `volume_name`, `usage`, `free_gb`, `threshold` |
+| **Temperatura alta**      | Un sensor de temperatura alcanza el umbral de alerta de la configuración.                                | `sensor`, `temperature`, `threshold`           |
+| **Ventilador parado**     | Un ventilador que giraba baja a 0 rpm.                                                                   | `fan`                                          |
+
+Los disparadores reaccionan a un **cambio**, detectado por la lectura periódica del NAS (el dispositivo debe estar añadido en Gladys): la primera lectura tras un arranque de la integración solo registra el estado actual. Una alerta se rearma cuando el valor vuelve a bajar de su umbral (2 puntos para un volumen, 3 °C para una temperatura): un volumen que oscila en torno al 90 % no dispara en cada lectura.
+
+### Acciones de escena
+
+- **Actualizar el NAS**: lee el NAS ahora, actualiza sus sensores y pasa a la escena `online`, `name`, `cpu_usage`, `memory_usage`, `uptime_days`, `temperature_max` y `volume_usage_max`. Un NAS inaccesible no hace fallar la escena: `online` vale entonces `false`, compruébelo en una condición.
+- **Leer un volumen**: elija un volumen (`volume1`, `volume2`...); la acción pasa `online`, `found` (el volumen existe), `usage` (%), `free_gb` y `total_gb`.
+
+Ejemplo: cada domingo, **Leer un volumen** `volume1` y luego enviar el mensaje «{{usage}} % usado, {{free_gb}} GB libres».
+
+### Widget del panel
+
+Añada el widget **Estado del NAS** a un panel: el nombre del NAS, indicadores de CPU y memoria, la temperatura más alta, los volúmenes más llenos, una lista con el estado (en línea o sin conexión), el tiempo activo, la carga y cada volumen con su espacio libre, y un botón **Actualizar** que lee el NAS al instante. Los colores pasan a naranja y luego a rojo cuando los valores se acercan a los umbrales de alerta. El widget funciona incluso antes de añadir el NAS como dispositivo.
+
 ## Límites
 
-Los discos (salud SMART, temperatura) y las acciones (reinicio, apagado) no están disponibles por SNMP: no forman parte de esta primera versión.
+Los discos (salud SMART, temperatura) y los comandos (reinicio, apagado) no están disponibles por SNMP: ninguna acción de escena los ofrece. La integración lee un solo NAS.
 
 ## Ayuda
 
