@@ -1,12 +1,16 @@
-# Security policy
+# Security policy: Asustor NAS integration for Gladys Assistant
+
+This policy covers the **Asustor NAS** integration
+([prohand/gladys-asustor-nas](https://github.com/prohand/gladys-asustor-nas)).
 
 ## Reporting a vulnerability
 
 Please do **not** report a security problem in a public issue, pull request or
 forum post.
 
-Report it privately through GitHub instead: open the **Security** tab of this
-repository, then **Report a vulnerability**.
+Report it privately through GitHub instead: open the
+[**Security** tab of this repository](https://github.com/prohand/gladys-asustor-nas/security),
+then **Report a vulnerability**.
 
 No such button? Private reporting is not enabled yet: open an issue that only
 asks the maintainers for a private contact, without any detail of the problem,
@@ -16,7 +20,8 @@ Include, when you can:
 
 - the version of the integration and of Gladys;
 - what an attacker can do, and the steps to reproduce it;
-- the log lines that help (remove tokens, passwords and addresses first).
+- the log lines that help (remove the SNMP community, tokens, passwords and
+  addresses first).
 
 The fix ships as a new version of the integration, and the advisory is
 published once users can update.
@@ -32,4 +37,5 @@ In scope: the code of this repository and the Docker image it publishes.
 
 Out of scope: Gladys Assistant itself (see its
 [security policy](https://github.com/GladysAssistant/Gladys/security/policy)),
-and the third-party services and devices the integration talks to.
+and the NAS itself: a problem in ADM or in its SNMP agent goes to
+[ASUSTOR](https://www.asustor.com/).

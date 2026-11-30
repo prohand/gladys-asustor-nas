@@ -16,6 +16,7 @@ test('readNas reads the system, CPU, memory and uptime', async () => {
   assert.equal(nas.memory_usage, 50);
   assert.equal(nas.load_1, 0.42);
   assert.equal(nas.uptime_days, 3, 'host uptime, not the agent uptime');
+  assert.equal(nas.uptime_seconds, 3 * 86400);
 });
 
 test('readNas reads the LM-SENSORS temperatures and fans', async () => {
